@@ -1,17 +1,53 @@
 import { useState } from 'react'
 import LegoScene from './LegoScene.jsx'
-import { PART_DEFS } from './legoParts.js'
+import {
+  PART_DEFS,
+  createStarterHouseParts,
+  getNextShelfPosition,
+  makePartKey,
+} from './legoParts.js'
 
 function TestPage({ onBack }) {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [placedParts, setPlacedParts] = useState([])
+  const [parts, setParts] = useState(() => createStarterHouseParts())
+  const [selectedKey, setSelectedKey] = useState(null)
 
   const addPart = (id) => {
-    setPlacedParts((current) => [
-      ...current,
-      { id, key: `${id}-${Date.now()}-${current.length}` },
-    ])
+    setParts((current) => {
+      const pose = getNextShelfPosition(current)
+      return [
+        ...current,
+        {
+          key: makePartKey(id),
+          id,
+          ...pose,
+        },
+      ]
+    })
     setMenuOpen(false)
+    setSelectedKey(null)
+  }
+
+  const updatePartPose = (key, pose) => {
+    setParts((current) =>
+      current.map((part) => {
+        if (part.key === key) {
+          const { anchorKey, ...rest } = pose
+          return { ...part, ...rest, key, shelved: false }
+        }
+        // Blokken waar je tegenaan snapt horen ook bij de build (tweede huis).
+        if (pose.anchorKey && part.key === pose.anchorKey) {
+          return { ...part, shelved: false }
+        }
+        return part
+      }),
+    )
+  }
+
+  const removeSelected = () => {
+    if (!selectedKey) return
+    setParts((current) => current.filter((part) => part.key !== selectedKey))
+    setSelectedKey(null)
   }
 
   return (
@@ -21,7 +57,12 @@ function TestPage({ onBack }) {
         <span className="atmosphere__wash" />
       </div>
 
-      <LegoScene placedParts={placedParts} />
+      <LegoScene
+        parts={parts}
+        selectedKey={selectedKey}
+        onSelect={setSelectedKey}
+        onPartPoseChange={updatePartPose}
+      />
 
       <div className="test-ui">
         <div className="test-top">
@@ -30,6 +71,16 @@ function TestPage({ onBack }) {
           </button>
 
           <div className="parts-menu">
+            {selectedKey ? (
+              <button
+                type="button"
+                className="back-button back-button--danger"
+                onClick={removeSelected}
+              >
+                verwijderen
+              </button>
+            ) : null}
+
             <button
               type="button"
               className="back-button"
@@ -57,7 +108,10 @@ function TestPage({ onBack }) {
           </div>
         </div>
 
-        <p className="test-hint">sleep om te draaien · scroll om te zoomen</p>
+        <p className="test-hint">
+          klik om te selecteren · vasthouden om te slepen · shift+sleep of rechtermuisknop om te
+          verschuiven
+        </p>
       </div>
     </div>
   )

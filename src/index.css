@@ -270,6 +270,11 @@ body {
   cursor: grabbing;
 }
 
+.lego-scene--over-part canvas,
+.lego-scene--over-part canvas:active {
+  cursor: default;
+}
+
 .test-ui {
   position: absolute;
   inset: 0;
@@ -321,6 +326,17 @@ body {
 .back-button:hover {
   border-color: var(--gold);
   color: var(--gold);
+}
+
+.back-button--danger {
+  border-color: rgba(255, 180, 180, 0.85);
+  color: #ffd0d0;
+}
+
+.back-button--danger:hover {
+  border-color: #ffb4b4;
+  color: #fff;
+  background: rgba(120, 30, 30, 0.35);
 }
 
 .back-button:focus-visible {

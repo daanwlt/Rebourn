@@ -141,7 +141,7 @@ function HouseModel({ progressRef }) {
     const onLastPage = t >= 1.98
     if (onLastPage) {
       lastPageTime.current += delta
-      const wait = 2.8
+      const wait = 1
       if (lastPageTime.current > wait) {
         const fade = Math.min(1, (lastPageTime.current - wait) / 4)
         const eased = fade * fade * (3 - 2 * fade)
