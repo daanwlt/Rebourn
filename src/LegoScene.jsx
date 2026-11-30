@@ -20,7 +20,7 @@ import {
   isInShelfZone,
 } from './legoParts.js'
 
-const MODEL_URL = '/models/lego-steentjes.glb'
+const MODEL_URL = `${import.meta.env.BASE_URL}models/lego-steentjes.glb`
 const HIGHLIGHT = '#caa45c'
 
 function makeMaterial(hex, emissive = '#000000', intensity = 0) {

@@ -3,7 +3,7 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { useGLTF } from '@react-three/drei'
 import { Box3, MathUtils, Matrix4, Vector3 } from 'three'
 
-const MODEL_URL = '/models/huis.glb'
+const MODEL_URL = `${import.meta.env.BASE_URL}models/huis.glb`
 
 function partRules(name) {
   const n = name.toLowerCase()
